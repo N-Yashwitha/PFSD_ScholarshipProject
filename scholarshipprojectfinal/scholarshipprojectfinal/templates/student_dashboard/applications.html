@@ -1,0 +1,212 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Applications | Scholarship Aid Tracker{% endblock %}
+
+{% block content %}
+
+<style>
+/* PAGE */
+.dashboard-page {
+    padding: 40px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* HEADER */
+.dashboard-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.dashboard-hero h1 {
+    margin: 10px 0;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: bold;
+    color: #168a7a;
+}
+
+/* BUTTON */
+.btn {
+    padding: 10px 15px;
+    border-radius: 6px;
+    background: #2459d6;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #173f9f;
+}
+
+/* PANEL */
+.panel {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* TIMELINE */
+.application-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ITEM */
+.timeline-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #f9fafc;
+    border: 1px solid #eee;
+}
+
+/* LEFT */
+.timeline-item h2 {
+    margin: 5px 0;
+}
+
+.timeline-item p {
+    color: #666;
+}
+
+.timeline-item blockquote {
+    margin-top: 10px;
+    padding: 10px;
+    background: #eef4ff;
+    border-left: 4px solid #2459d6;
+    font-size: 14px;
+}
+
+/* RIGHT */
+.timeline-meta {
+    text-align: right;
+    font-size: 13px;
+}
+
+.timeline-meta span {
+    display: block;
+    color: #777;
+}
+
+.timeline-meta strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* STATUS */
+.status-pill {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.status-submitted {
+    background: #e9f0ff;
+    color: #173f9f;
+}
+
+.status-in_review {
+    background: #fff3d7;
+    color: #87530d;
+}
+
+.status-approved {
+    background: #e7f7ee;
+    color: #145c36;
+}
+
+.status-rejected {
+    background: #fff0ef;
+    color: #9f2f2b;
+}
+
+/* EMPTY */
+.empty-state {
+    padding: 20px;
+    text-align: center;
+    color: #777;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .timeline-item {
+        flex-direction: column;
+    }
+
+    .timeline-meta {
+        text-align: left;
+    }
+
+    .dashboard-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+</style>
+
+<section class="dashboard-page student-page">
+
+    <div class="dashboard-hero">
+        <div>
+            <span class="eyebrow">Application tracking</span>
+            <h1>My applications</h1>
+            <p>Track the status of each scholarship you have submitted.</p>
+        </div>
+
+        <a href="{% url 'scholarships' %}" class="btn">Find Scholarships</a>
+    </div>
+
+    <section class="panel">
+        <div class="application-timeline">
+
+            {% for application in applications %}
+            <article class="timeline-item">
+
+                <div>
+                    <span class="status-pill status-{{ application.status }}">
+                        {{ application.get_status_display }}
+                    </span>
+
+                    <h2>{{ application.scholarship.title }}</h2>
+                    <p>{{ application.scholarship.provider }}</p>
+
+                    {% if application.comments %}
+                        <blockquote>{{ application.comments }}</blockquote>
+                    {% endif %}
+                </div>
+
+                <div class="timeline-meta">
+                    <span>Applied</span>
+                    <strong>{{ application.applied_at|date:"M d, Y" }}</strong>
+
+                    <span>Updated</span>
+                    <strong>{{ application.updated_at|date:"M d, Y" }}</strong>
+                </div>
+
+            </article>
+            {% empty %}
+                <div class="empty-state">
+                    You have not applied to any scholarships yet.
+                </div>
+            {% endfor %}
+
+        </div>
+    </section>
+
+</section>
+
+{% endblock %}

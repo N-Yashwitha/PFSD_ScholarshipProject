@@ -1,0 +1,72 @@
+:root {
+    --ink: #172033;
+    --line: #d8dee9;
+    --nav: #101828;
+    --blue: #2563eb;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ✅ FULL BACKGROUND */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+
+    background: linear-gradient(135deg, #e0f7fa, #fce4ec);
+}
+
+/* HEADER */
+.site-header {
+    background: linear-gradient(to right, #2c7be5, #20c997);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.brand {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links a {
+    color: white;
+    margin-left: 15px;
+    text-decoration: none;
+}
+
+.nav-action {
+    background: white;
+    color: #2c7be5 !important;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+/* CONTENT */
+.content {
+    flex: 1;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #222;
+    color: white;
+}
+html, body {
+    background: linear-gradient(135deg, #e0f7fa, #fce4ec) !important;
+}

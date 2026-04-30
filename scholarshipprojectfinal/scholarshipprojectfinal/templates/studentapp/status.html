@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact | Scholarship Aid Tracker{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/status.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="contact-page">
+    <div class="contact-panel">
+        <div class="section-heading">
+            <span class="eyebrow">Contact</span>
+            <h1>Scholarship support</h1>
+            <p>Reach out for listing corrections, application questions, or deadline help.</p>
+        </div>
+
+        <div class="contact-grid">
+            <div>
+                <span>Email</span>
+                <strong>support@scholarshiptracker.com</strong>
+            </div>
+            <div>
+                <span>Phone</span>
+                <strong>+91 98765 43210</strong>
+            </div>
+            <div>
+                <span>Office</span>
+                <strong>Scholarship Support Center, Hyderabad</strong>
+            </div>
+        </div>
+
+        <form class="contact-form">
+            <label>
+                Name
+                <input type="text" placeholder="Your name" required>
+            </label>
+            <label>
+                Email
+                <input type="email" placeholder="you@example.com" required>
+            </label>
+            <label>
+                Message
+                <textarea rows="5" placeholder="How can we help?" required></textarea>
+            </label>
+            <button type="submit" class="btn primary">Send Message</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

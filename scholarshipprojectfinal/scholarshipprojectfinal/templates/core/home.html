@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | Scholarship Aid Tracker{% endblock %}
+
+{% block content %}
+
+<style>
+/* HERO */
+.hero {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, #0f1d31, #1e3a5f);
+    color: white;
+    padding: 40px;
+}
+
+.hero-copy {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin: 15px 0;
+}
+
+.hero p {
+    color: #d5deec;
+    line-height: 1.6;
+}
+
+.hero-actions {
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.btn.primary {
+    background: #2459d6;
+    color: white;
+}
+
+.btn.secondary {
+    background: white;
+    color: black;
+}
+
+/* FEATURES */
+.section-band {
+    padding: 50px 20px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.feature-card img {
+    width: 80px;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: #555;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+}
+</style>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-copy">
+       
+
+        <h1>Find scholarships that match your CGPA and track every application.</h1>
+
+        <p>
+            Students can discover eligible aid opportunities, apply from one dashboard,
+            and receive deadline or status alerts.
+        </p>
+
+        <div class="hero-actions">
+            <a href="{% url 'register' %}" class="btn primary">Create Account</a>
+            <a href="{% url 'login' %}" class="btn secondary">Login</a>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section-band">
+
+    <div class="section-heading">
+        <h2>Everything the scholarship process needs</h2>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <img src="{% static 'images/listings.png' %}">
+            <h3>Scholarship Listings</h3>
+            <p>Browse scholarships based on eligibility.</p>
+        </div>
+
+        <div class="feature-card">
+            <img src="{% static 'images/track.png' %}">
+            <h3>Application Tracking</h3>
+            <p>Track your applications easily.</p>
+        </div>
+
+        <div class="feature-card">
+            <img src="{% static 'images/notify.png' %}">
+            <h3>Notifications</h3>
+            <p>Get alerts for deadlines and updates.</p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

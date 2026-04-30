@@ -1,0 +1,116 @@
+/* Page Background */
+.register-page {
+    min-height: calc(100vh - 72px);
+    display: grid;
+    place-items: center;
+    padding: 48px 16px;
+
+    /* Improved modern gradient background */
+    background: linear-gradient(135deg, #e0f7fa, #fce4ec);
+}
+
+/* Main Panel */
+.register-panel {
+    width: min(620px, 100%);
+    padding: 30px;
+
+    border: 1px solid var(--line, #e5e7eb);
+    border-radius: 12px;
+
+    /* Clean card look */
+    background: #ffffff;
+
+    /* Smooth shadow */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Form Layout */
+.register-panel .auth-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Full width fields */
+.register-panel .auth-form .wide,
+.register-panel .auth-form button {
+    grid-column: 1 / -1;
+}
+
+/* Heading Section */
+.register-panel .auth-heading {
+    margin-bottom: 22px;
+}
+
+.register-panel .auth-heading h1 {
+    margin: 8px 0;
+    font-size: 30px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.register-panel .auth-heading p {
+    margin: 0;
+    color: var(--muted, #6b7280);
+    line-height: 1.6;
+}
+
+/* Links */
+.register-panel .auth-link {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--muted, #6b7280);
+}
+
+.register-panel .auth-link a {
+    color: #2563eb;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.register-panel .auth-link a:hover {
+    text-decoration: underline;
+}
+
+/* Inputs (optional but recommended for better UI) */
+.register-panel input,
+.register-panel select,
+.register-panel textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    outline: none;
+    font-size: 14px;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.register-panel input:focus,
+.register-panel select:focus,
+.register-panel textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+/* Button Styling */
+.register-panel button {
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.register-panel button:hover {
+    background: #1d4ed8;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .register-panel .auth-form {
+        grid-template-columns: 1fr;
+    }
+}

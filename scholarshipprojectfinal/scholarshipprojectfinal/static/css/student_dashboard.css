@@ -1,0 +1,217 @@
+.student-page .eyebrow {
+    color: var(--teal);
+}
+
+.student-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 22px 0;
+}
+
+.action-card {
+    min-height: 190px;
+    padding: 24px;
+    text-decoration: none;
+    transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.action-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--teal);
+}
+
+.action-card span {
+    color: var(--teal);
+    font-weight: 900;
+}
+
+.action-card strong {
+    display: block;
+    margin: 14px 0 10px;
+    font-size: 22px;
+}
+
+.action-card p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.two-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.mini-row,
+.notice-row,
+.locked-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.mini-row:last-child,
+.notice-row:last-child,
+.locked-row:last-child {
+    border-bottom: 0;
+}
+
+.mini-row strong,
+.mini-row small,
+.notice-row strong,
+.notice-row small,
+.locked-row strong,
+.locked-row small {
+    display: block;
+}
+
+.mini-row small,
+.notice-row small,
+.locked-row small {
+    margin-top: 4px;
+    color: var(--muted);
+}
+
+.scholarship-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.scholarship-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px;
+}
+
+.card-topline,
+.card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.scholarship-card h3 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.scholarship-card p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.scholarship-card .provider {
+    color: var(--ink);
+    font-weight: 800;
+}
+
+.scholarship-card form {
+    margin-top: auto;
+}
+
+.muted-panel {
+    background: #fbfcfe;
+}
+
+.locked-list {
+    display: grid;
+}
+
+.locked-row span {
+    color: var(--amber);
+    font-weight: 800;
+}
+
+.application-timeline {
+    display: grid;
+    gap: 14px;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 1fr 190px;
+    gap: 18px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fbfcfe;
+}
+
+.timeline-item h2 {
+    margin: 12px 0 4px;
+}
+
+.timeline-item p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.timeline-item blockquote {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border-left: 4px solid var(--teal);
+    background: #eefaf7;
+    color: var(--ink);
+}
+
+.timeline-meta {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+}
+
+.timeline-meta span {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.timeline-meta strong {
+    margin-bottom: 8px;
+}
+
+.notice-detail {
+    align-items: flex-start;
+}
+
+.notice-detail p {
+    margin: 8px 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+@media (max-width: 980px) {
+    .student-actions,
+    .scholarship-grid,
+    .two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline-item {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .mini-row,
+    .notice-row,
+    .locked-row,
+    .card-topline,
+    .card-meta {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

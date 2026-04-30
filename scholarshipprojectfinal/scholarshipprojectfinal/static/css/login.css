@@ -1,0 +1,51 @@
+    .auth-page {
+    min-height: calc(100vh - 72px);
+    display: grid;
+    place-items: center;
+    padding: 48px 16px;
+    background:
+        linear-gradient(120deg, rgba(36, 89, 214, 0.14), rgba(22, 138, 122, 0.12)),
+        #f4f7fb;
+}
+
+.auth-panel {
+    width: min(440px, 100%);
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: var(--shadow);
+}
+
+.auth-heading {
+    margin-bottom: 22px;
+}
+
+.auth-heading h1 {
+    margin: 8px 0 8px;
+    font-size: 30px;
+    letter-spacing: 0;
+}
+
+.auth-heading p,
+.auth-link {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.auth-form {
+    display: grid;
+    gap: 16px;
+}
+
+.auth-link {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.auth-link a {
+    color: var(--blue);
+    font-weight: 800;
+    text-decoration: none;
+}

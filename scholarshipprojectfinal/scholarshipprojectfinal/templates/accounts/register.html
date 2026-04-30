@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register | Scholarship Aid Tracker{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* PAGE LAYOUT */
+.auth-page {
+    min-height: calc(100vh - 120px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* 🔥 FULL WIDTH CARD */
+.auth-panel.register-panel {
+    width: 100%;
+    max-width: 900px;  /* FULL WIDTH FEEL */
+
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    padding: 40px;
+    border-radius: 14px;
+
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+/* HEADING */
+.auth-heading h1 {
+    margin: 10px 0;
+    font-size: 30px;
+    color: #ffffff;
+}
+
+.auth-heading p {
+    color: #e2e8f0;
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+/* 🔥 2-COLUMN FORM */
+.auth-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.auth-form label {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+/* INPUTS */
+.auth-form input,
+.auth-form select {
+    margin-top: 5px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.85);
+}
+
+/* FULL WIDTH ITEMS */
+.auth-form button,
+.auth-link {
+    grid-column: span 2;
+}
+
+/* BUTTON */
+.btn {
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn.primary {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+}
+
+.btn.primary:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+}
+
+/* LINK */
+.auth-link {
+    margin-top: 10px;
+    text-align: center;
+    color: #e2e8f0;
+}
+
+.auth-link a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* CGPA FIELD */
+#cgpa-field {
+    display: none;
+}
+
+</style>
+
+<section class="auth-page register-page">
+    <div class="auth-panel register-panel">
+
+        <div class="auth-heading">
+            <span class="eyebrow">Create account</span>
+            <h1>Start tracking scholarship aid</h1>
+            <p>Students must enter CGPA so the platform can show eligible scholarships.</p>
+        </div>
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+
+            <label>Full Name
+                <input type="text" name="fullname" required>
+            </label>
+
+            <label>Email
+                <input type="email" name="email" required>
+            </label>
+
+            <label>Username
+                <input type="text" name="username" required>
+            </label>
+
+            <label>Role
+                <select name="role" id="role-select" required>
+                    <option value="">Select role</option>
+                    <option value="student">Student</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </label>
+
+            <label id="cgpa-field">CGPA
+                <input type="number" name="cgpa" id="cgpa-input" min="0" max="10" step="0.01">
+            </label>
+
+            <label>Password
+                <input type="password" name="password1" required>
+            </label>
+
+            <label>Confirm Password
+                <input type="password" name="password2" required>
+            </label>
+
+            <button type="submit" class="btn primary">Register</button>
+        </form>
+
+        <p class="auth-link">
+            Already registered? <a href="{% url 'login' %}">Login</a>
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const roleSelect = document.getElementById("role-select");
+const cgpaField = document.getElementById("cgpa-field");
+const cgpaInput = document.getElementById("cgpa-input");
+
+function toggleCgpaField() {
+    const isStudent = roleSelect.value === "student";
+    cgpaField.style.display = isStudent ? "flex" : "none";
+    cgpaInput.required = isStudent;
+    if (!isStudent) cgpaInput.value = "";
+}
+
+roleSelect.addEventListener("change", toggleCgpaField);
+toggleCgpaField();
+</script>
+{% endblock %}

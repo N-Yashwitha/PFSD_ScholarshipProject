@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard | Scholarship Aid Tracker{% endblock %}
+
+{% block content %}
+
+<style>
+.dashboard-page {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* HEADER */
+.dashboard-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: bold;
+    color: #168a7a;
+}
+
+.profile-chip {
+    background: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+/* METRICS */
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.metric-card {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+/* PANEL */
+.panel {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+/* FORM */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+}
+
+input, textarea {
+    padding: 8px;
+    margin-top: 5px;
+}
+
+/* BUTTONS */
+.btn.primary {
+    background: #2459d6;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn.logout {
+    background: #dc3545;
+}
+</style>
+
+<section class="dashboard-page">
+
+    <!-- 🔥 HEADER -->
+    <div class="dashboard-hero">
+        <div>
+            <span class="eyebrow">Admin dashboard</span>
+            <h1>Scholarship management</h1>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:center;">
+
+            <!-- Manage Applications -->
+            <a href="{% url 'manage_applications' %}" class="btn primary">
+                Manage Applications
+            </a>
+
+            <!-- Logout -->
+            <a href="{% url 'logout' %}" class="btn primary logout">
+                Logout
+            </a>
+
+            <!-- Logged-in Admin -->
+            <div class="profile-chip">
+                {{ request.user.username }}
+            </div>
+
+        </div>
+    </div>
+
+    <!-- METRICS -->
+    <div class="metric-grid">
+        <div class="metric-card">Total: {{ total_scholarships }}</div>
+        <div class="metric-card">Active: {{ active_scholarships }}</div>
+        <div class="metric-card">Applications: {{ total_applications }}</div>
+        <div class="metric-card">Pending: {{ pending_count }}</div>
+    </div>
+
+    <!-- FORM -->
+    <section class="panel">
+        <h2>Add Scholarship</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <input type="hidden" name="action" value="save_scholarship">
+
+            <div class="form-grid">
+                <label>Title <input type="text" name="title" required></label>
+                <label>Provider <input type="text" name="provider" required></label>
+                <label>Amount <input type="number" name="amount" required></label>
+                <label>CGPA <input type="number" name="minimum_cgpa" required></label>
+                <label>Deadline <input type="date" name="deadline" required></label>
+                <label>Link <input type="url" name="application_link"></label>
+            </div>
+
+            <label>
+                Description
+                <textarea name="description" required></textarea>
+            </label>
+
+            <label>
+                <input type="checkbox" name="is_active" checked>
+                Active
+            </label>
+
+            <button type="submit" class="btn primary">Save</button>
+        </form>
+    </section>
+
+</section>
+
+{% endblock %}

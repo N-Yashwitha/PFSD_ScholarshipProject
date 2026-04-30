@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+/* PAGE FULL WIDTH */
+.container {
+    width: 100%;
+    padding: 40px;
+}
+/* TITLE */
+h1 {
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+/* TABLE */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* HEADER */
+.table th {
+    background: #2f5bd3;
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-size: 16px;
+}
+
+/* BODY */
+.table td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 15px;
+}
+
+/* ROW STYLE */
+.table tbody tr {
+    background: #f9fafc;
+}
+
+.table tbody tr:hover {
+    background: #eef3ff;
+}
+
+/* STATUS BADGE */
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* COLORS */
+.status-submitted {
+    background: #e3e8ff;
+    color: #2f5bd3;
+}
+
+.status-approved {
+    background: #e7f7ee;
+    color: #145c36;
+}
+
+.status-rejected {
+    background: #ffecec;
+    color: #a12b2b;
+}
+
+/* BUTTONS */
+.btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    color: white;
+}
+
+/* APPROVE */
+.btn-approve {
+    background: #28a745;
+}
+
+.btn-approve:hover {
+    background: #1e7e34;
+}
+
+/* REJECT */
+.btn-reject {
+    background: #dc3545;
+}
+
+.btn-reject:hover {
+    background: #a71d2a;
+}
+
+/* EMPTY */
+.empty {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+</style>
+
+<div class="container">
+
+    <h1>Manage Applications</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Scholarship</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>{{ app.student.fullname }}</td>
+                <td>{{ app.scholarship.title }}</td>
+
+                <td>
+                    <span class="status status-{{ app.status }}">
+                        {{ app.get_status_display }}
+                    </span>
+                </td>
+
+                <td style="display:flex; gap:10px;">
+
+                    <!-- APPROVE -->
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="update_application">
+                        <input type="hidden" name="application_id" value="{{ app.id }}">
+                        <input type="hidden" name="status" value="approved">
+
+                        <button class="btn btn-approve">Approve</button>
+                    </form>
+
+                    <!-- REJECT -->
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="update_application">
+                        <input type="hidden" name="application_id" value="{{ app.id }}">
+                        <input type="hidden" name="status" value="rejected">
+
+                        <button class="btn btn-reject">Reject</button>
+                    </form>
+
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="4" class="empty">
+                    No applications available
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

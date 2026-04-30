@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Choose Dashboard | Scholarship Aid Tracker{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="choice-page">
+    <div class="section-heading">
+        <span class="eyebrow">Choose your role</span>
+        <h1>Open the dashboard you need</h1>
+        <p>Admins update scholarship details. Students apply and track status.</p>
+    </div>
+
+    <div class="choice-grid">
+        <a href="{% url 'admin_dashboard' %}" class="choice-card">
+            <span>Admin</span>
+            <strong>Manage Scholarships</strong>
+            <p>Create listings, review applications, and notify students.</p>
+        </a>
+
+        <a href="{% url 'student_dashboard' %}" class="choice-card">
+            <span>Student</span>
+            <strong>Track Aid</strong>
+            <p>View CGPA-matched scholarships and monitor your applications.</p>
+        </a>
+    </div>
+</section>
+{% endblock %}

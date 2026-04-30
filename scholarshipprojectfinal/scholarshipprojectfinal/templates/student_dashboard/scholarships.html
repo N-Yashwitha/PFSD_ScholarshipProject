@@ -1,0 +1,252 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Scholarships | Scholarship Aid Tracker{% endblock %}
+
+{% block content %}
+
+<style>
+/* PAGE */
+.dashboard-page {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* HEADER */
+.dashboard-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.dashboard-hero h1 {
+    margin: 10px 0;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: bold;
+    color: #168a7a;
+}
+
+/* BUTTONS */
+.btn {
+    padding: 10px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.btn.primary {
+    background: #2459d6;
+    color: white;
+}
+
+.btn.primary:hover {
+    background: #173f9f;
+}
+
+.btn.secondary {
+    background: #eee;
+    color: #333;
+}
+
+.wide {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* PANEL */
+.panel {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.muted-panel {
+    background: #f9fafc;
+}
+
+/* GRID */
+.scholarship-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* CARD */
+.scholarship-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+}
+
+/* TOP LINE */
+.card-topline {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+/* ALERT */
+.alert-pill {
+    background: #fff3d7;
+    color: #87530d;
+    padding: 3px 8px;
+    border-radius: 20px;
+}
+
+/* TEXT */
+.provider {
+    color: #666;
+    font-size: 14px;
+}
+
+/* META */
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+/* LOCKED LIST */
+.locked-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.locked-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-radius: 6px;
+    background: white;
+    border: 1px solid #eee;
+}
+
+.locked-row small {
+    color: #777;
+}
+
+/* EMPTY */
+.empty-state {
+    padding: 20px;
+    text-align: center;
+    color: #777;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .scholarship-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .scholarship-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+</style>
+
+<section class="dashboard-page student-page">
+
+    <div class="dashboard-hero">
+        <div>
+            <span class="eyebrow">CGPA matched</span>
+            <h1>Available scholarships</h1>
+            <p>Your CGPA is {{ student.cgpa }}. You can apply to listings at or below your CGPA.</p>
+        </div>
+        <a href="{% url 'student_dashboard' %}" class="btn secondary">Dashboard</a>
+    </div>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <span class="eyebrow">Eligible</span>
+            <h2>Scholarships you qualify for</h2>
+        </div>
+
+        <div class="scholarship-grid">
+
+            {% for scholarship in eligible_scholarships %}
+            <article class="scholarship-card">
+
+                <div class="card-topline">
+                    <span>Min CGPA {{ scholarship.minimum_cgpa }}</span>
+                    {% if scholarship.is_deadline_near %}
+                        <span class="alert-pill">Deadline soon</span>
+                    {% endif %}
+                </div>
+
+                <h3>{{ scholarship.title }}</h3>
+                <p class="provider">{{ scholarship.provider }}</p>
+                <p>{{ scholarship.description }}</p>
+
+                <div class="card-meta">
+                    <span>₹ {{ scholarship.amount|floatformat:2 }}</span>
+                    <span>{{ scholarship.deadline|date:"M d, Y" }}</span>
+                </div>
+
+                {% if scholarship.id in applied_ids %}
+                    <button class="btn secondary wide" disabled>Already Applied</button>
+                {% else %}
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="scholarship_id" value="{{ scholarship.id }}">
+                        <button type="submit" class="btn primary wide">Apply</button>
+                    </form>
+                {% endif %}
+
+            </article>
+            {% empty %}
+                <div class="empty-state">No active scholarships match your CGPA yet.</div>
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <section class="panel muted-panel">
+        <div class="panel-heading">
+            <span class="eyebrow">Not eligible yet</span>
+            <h2>Higher CGPA listings</h2>
+        </div>
+
+        <div class="locked-list">
+
+            {% for scholarship in locked_scholarships %}
+            <div class="locked-row">
+                <div>
+                    <strong>{{ scholarship.title }}</strong>
+                    <small>{{ scholarship.provider }}</small>
+                </div>
+                <span>Needs CGPA {{ scholarship.minimum_cgpa }}</span>
+            </div>
+            {% empty %}
+                <div class="empty-state">No higher-CGPA listings at the moment.</div>
+            {% endfor %}
+
+        </div>
+    </section>
+
+</section>
+
+{% endblock %}

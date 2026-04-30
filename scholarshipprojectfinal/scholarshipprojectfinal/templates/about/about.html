@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About | Scholarship Aid Tracker{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* FULL WIDTH SECTION */
+.about-section {
+    width: 100vw;
+    margin: 0;
+    padding: 80px 60px;
+    color: white;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+}
+
+/* HEADING */
+.section-heading {
+    margin-bottom: 60px;
+}
+
+.section-heading .eyebrow {
+    font-size: 13px;
+    font-weight: bold;
+    color: #38bdf8;
+    text-transform: uppercase;
+}
+
+.section-heading h1 {
+    font-size: 42px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #e2e8f0;
+    max-width: 650px;
+}
+
+/* GRID */
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* CARDS */
+.about-card {
+    background: rgba(255,255,255,0.12);
+    padding: 25px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.about-card:hover {
+    transform: translateY(-5px);
+}
+
+.about-card span {
+    color: #38bdf8;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.about-card h2 {
+    margin: 10px 0;
+}
+
+.about-card p {
+    color: #e2e8f0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+
+<section class="about-section">
+
+    <div class="section-heading">
+        <span class="eyebrow">About the system</span>
+        <h1>Built for clearer scholarship planning</h1>
+        <p>Students get one place to discover opportunities, apply, and monitor progress.</p>
+    </div>
+
+    <div class="about-grid">
+
+        <div class="about-card">
+            <span>Mission</span>
+            <h2>Reduce missed opportunities</h2>
+            <p>Centralized listings make scholarship discovery easier.</p>
+        </div>
+
+        <div class="about-card">
+            <span>Student workflow</span>
+            <h2>Eligibility by CGPA</h2>
+            <p>Dashboard filters scholarships based on CGPA.</p>
+        </div>
+
+        <div class="about-card">
+            <span>Admin workflow</span>
+            <h2>Review and notify</h2>
+            <p>Admins manage applications and notify students.</p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
